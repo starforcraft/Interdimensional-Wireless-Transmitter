@@ -34,6 +34,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -60,8 +61,13 @@ public class ModInitializer extends AbstractModInitializer {
             eventBus.addListener(ClientModInitializer::onRegisterMenuScreens);
         }
         this.registerContent(eventBus);
+        eventBus.addListener(this::onCommonSetup);
         eventBus.addListener(this::registerCapabilities);
         eventBus.addListener(this::registerCreativeModeTabListener);
+    }
+
+    private void onCommonSetup(final FMLCommonSetupEvent e) {
+        this.registerNetworkMonitorDeviceTypes();
     }
 
     private void registerContent(final IEventBus eventBus) {

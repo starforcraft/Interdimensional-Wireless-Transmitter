@@ -12,7 +12,7 @@ repositories {
     }
 }
 
-val modVersion: String by project
+val modVersion = providers.gradleProperty("modVersion").get()
 
 refinedarchitect {
     version = modVersion
@@ -26,7 +26,7 @@ base {
     archivesName.set("interdimensionalwirelesstransmitter-common")
 }
 
-val refinedstorageVersion: String by project
+val refinedstorageVersion = providers.gradleProperty("refinedstorageVersion").get()
 
 dependencies {
     api("com.refinedmods.refinedstorage:refinedstorage-common:${refinedstorageVersion}")

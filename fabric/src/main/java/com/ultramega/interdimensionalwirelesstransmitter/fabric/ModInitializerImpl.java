@@ -35,6 +35,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements Refine
     @Override
     public void onApiAvailable(final RefinedStorageApi refinedStorageApi) {
         Platform.setConfigProvider(ConfigImpl::get);
+        this.registerNetworkMonitorDeviceTypes();
         this.registerContent();
         this.registerCapabilities();
         this.registerCreativeModeTabListener(refinedStorageApi);

@@ -1,10 +1,11 @@
 package com.ultramega.interdimensionalwirelesstransmitter.common.interdimensionalwirelesstransmitter;
 
 import com.ultramega.interdimensionalwirelesstransmitter.common.ContentNames;
+import com.ultramega.interdimensionalwirelesstransmitter.common.InterdimensionalNetworkNodeTypes;
 import com.ultramega.interdimensionalwirelesstransmitter.common.Platform;
 import com.ultramega.interdimensionalwirelesstransmitter.common.registry.BlockEntities;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterData;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
@@ -21,17 +22,18 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public class InterdimensionalWirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class InterdimensionalWirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<WirelessTransmitterData> {
 
     public InterdimensionalWirelessTransmitterBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getInterdimensionalWirelessTransmitter(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getInterdimensionalWirelessTransmitter(), pos, state, new ConfigurableEnergyNetworkNode(
+            InterdimensionalNetworkNodeTypes.INTERDIMENSIONAL_WIRELESS_TRANSMITTER,
             Platform.getConfig().getInterdimensionalWirelessTransmitter().getEnergyUsage()
         ));
     }
 
     @Override
-    protected InWorldNetworkNodeContainer createMainContainer(final SimpleNetworkNode networkNode) {
+    protected InWorldNetworkNodeContainer createMainContainer(final ConfigurableEnergyNetworkNode networkNode) {
         return new InterdimensionalWirelessTransmitterNetworkNodeContainer(
             this,
             networkNode,

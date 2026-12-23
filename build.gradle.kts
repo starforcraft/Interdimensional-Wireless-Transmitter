@@ -1,12 +1,12 @@
 plugins {
     id("com.refinedmods.refinedarchitect.root")
     id("com.refinedmods.refinedarchitect.base")
-    id("me.modmuss50.mod-publish-plugin") version "1.1.0"
+    id("me.modmuss50.mod-publish-plugin") version "2.1.1"
 }
 
-val modVersion: String by project
-val currentChangelog: String by project
-val minecraftVersion: String by project
+val modVersion = providers.gradleProperty("modVersion").get()
+val currentChangelog = providers.gradleProperty("currentChangelog").get()
+val minecraftVersion = providers.gradleProperty("minecraftVersion").get()
 
 version = modVersion
 
@@ -18,6 +18,8 @@ publishMods {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         projectId = "452645"
         minecraftVersions.add(minecraftVersion)
+        client = true
+        server = true
     }
 
     val mrOptions = modrinthOptions {

@@ -7,6 +7,9 @@ import com.ultramega.interdimensionalwirelesstransmitter.common.registry.Blocks;
 import com.ultramega.interdimensionalwirelesstransmitter.common.registry.Items;
 import com.ultramega.interdimensionalwirelesstransmitter.common.registry.Menus;
 
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.content.BlockEntityTypeFactory;
 import com.refinedmods.refinedstorage.common.content.ExtendedMenuTypeFactory;
 import com.refinedmods.refinedstorage.common.content.RegistryCallback;
@@ -18,6 +21,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class AbstractModInitializer {
+    protected final void registerNetworkMonitorDeviceTypes() {
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(
+            InterdimensionalNetworkNodeTypes.INTERDIMENSIONAL_WIRELESS_TRANSMITTER,
+            new NetworkMonitorDeviceType(
+                ContentIds.INTERDIMENSIONAL_WIRELESS_TRANSMITTER,
+                ContentNames.INTERDIMENSIONAL_WIRELESS_TRANSMITTER
+            ),
+            NetworkMonitorDeviceCategory.WIRELESS
+        );
+    }
+
     protected void registerBlocks(final RegistryCallback<Block> callback) {
         Blocks.INSTANCE.getInterdimensionalWirelessTransmitter().registerBlocks(callback);
     }

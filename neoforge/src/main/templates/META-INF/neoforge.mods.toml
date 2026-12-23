@@ -7,14 +7,15 @@ modId = "interdimensionalwirelesstransmitter"
 version = "${version}"
 displayName = "Interdimensional Wireless Transmitter"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/interdimensional-wireless-transmitter"
-logoFile="logo.png"
+bannerFile="logo.png"
+iconFile="logo.png"
 authors = "Ultramega"
 description = "Interdimensional Wireless Transmitter is an addon for Refined Storage which adds a cross-dimensional transmitter with infinite range."
 
 [[dependencies.interdimensionalwirelesstransmitter]]
 modId = "refinedstorage"
 type = "required"
-versionRange = "3.0.0-beta.8"
+versionRange = "[3.3.0,4)"
 side = "BOTH"
 
 [[dependencies.interdimensionalwirelesstransmitter]]
